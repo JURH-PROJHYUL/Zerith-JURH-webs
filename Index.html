@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ZERITH-JURH | Singularity Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- 1. 기본 스타일 (싱귤래리티 테마) --- */
+        :root { --p: #d633ff; --s: #ffce00; --bg: #050505; --card: #151515; --text: #ffffff; }
+        body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Noto Sans KR', sans-serif; padding-bottom: 80px; overflow-x: hidden; }
+        
+        /* 헤더 디자인 */
+        header { padding: 40px 20px; text-align: center; background: linear-gradient(to bottom, #1a0525, var(--bg)); border-bottom: 1px solid #333; }
+        header h1 { font-family: 'Orbitron', sans-serif; font-size: 2.8rem; color: var(--p); text-shadow: 0 0 20px var(--p); margin: 0; letter-spacing: 3px; }
+        header p { color: #888; font-size: 0.8rem; letter-spacing: 4px; margin-top: 10px; text-transform: uppercase; }
+
+        /* 하단 탭 바 (모바일 필수) */
+        nav { position: fixed; bottom: 0; width: 100%; background: rgba(10,10,10,0.95); display: flex; border-top: 1px solid #222; z-index: 1000; backdrop-filter: blur(15px); }
+        .tab { flex: 1; padding: 18px 0; text-align: center; color: #555; font-size: 0.9rem; cursor: pointer; transition: 0.3s; font-weight: bold; }
+        .tab.active { color: var(--p); text-shadow: 0 0 10px var(--p); }
+
+        /* 섹션 컨텐츠 관리 */
+        .content { display: none; padding: 25px; animation: fadeInUp 0.4s ease-out; }
+        .content.active { display: block; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* 공통 컴포넌트 */
+        .section-title { font-family: 'Orbitron', sans-serif; font-size: 1.5rem; border-left: 5px solid var(--p); padding-left: 15px; margin-bottom: 25px; color: #fff; }
+        .card { background: var(--card); border-radius: 15px; padding: 20px; margin-bottom: 15px; border: 1px solid #222; box-shadow: 0 10px 20px rgba(0,0,0,0.5); }
+        
+        /* 무기 그리드 (10만 자산 시뮬레이션) */
+        .weapon-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .weapon-box { background: #0a0a0a; border: 1px solid #333; border-radius: 10px; padding: 10px; text-align: center; transition: 0.3s; }
+        .weapon-box:hover { border-color: var(--p); transform: scale(1.03); }
+        .weapon-img { width: 100%; aspect-ratio: 1/1; background: radial-gradient(circle, #222, #050505); border-radius: 8px; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; color: #444; }
+        
+        /* 시즌 패스 바 */
+        .progress-box { text-align: center; margin: 20px 0; }
+        .bar-bg { background: #222; height: 12px; border-radius: 6px; overflow: hidden; margin: 10px 0; }
+        .bar-fill { width: 72%; height: 100%; background: linear-gradient(90deg, #d633ff, #ff00ff); box-shadow: 0 0 15px var(--p); }
+
+        /* 상점 버튼 */
+        .btn-buy { width: 100%; padding: 12px; background: var(--p); color: #fff; border: none; border-radius: 8px; font-weight: 900; font-size: 1rem; cursor: pointer; box-shadow: 0 5px 15px rgba(214, 51, 255, 0.3); }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>ZERITH</h1>
+    <p>SINGULARITY NETWORK</p>
+</header>
+
+<div id="home" class="content active">
+    <h3 class="section-title">SYSTEM STATUS</h3>
+    <div class="card" style="border-color: #00ff0033;">
+        <h4 style="margin:0; color:#00ff00;">● SERVER ONLINE</h4>
+        <p style="font-size:0.8rem; color:#aaa; margin-top:10px;">하이픽셀 10만 배 규모의 로비 연산 완료. 9995WX 엔진 정상 가동 중.</p>
+    </div>
+    <div class="card">
+        <span style="color:var(--s); font-weight:bold;">[EVENT]</span>
+        <h4 style="margin:5px 0;">전설의 무기 #77777 발견!</h4>
+        <p style="font-size:0.8rem; color:#aaa;">시즌 패스 보상으로 획득 가능한 한정판 스킨이 추가되었습니다.</p>
+    </div>
+</div>
+
+<div id="shop" class="content">
+    <h3 class="section-title">ARSENAL</h3>
+    <div style="margin-bottom:20px;">
+        <input type="text" placeholder="10만 개 무기 & 스킨 검색..." style="width:100%; padding:15px; border-radius:10px; border:1px solid #333; background:#111; color:#fff; box-sizing:border-box;">
+    </div>
+    <div class="weapon-grid" id="weaponGrid">
+        </div>
+</div>
+
+<div id="pass" class="content">
+    <h3 class="section-title">SEASON PASS</h3>
+    <div class="card" style="background: linear-gradient(135deg, #151515, #2a0525);">
+        <p style="margin:0; font-size:0.9rem; color:var(--p); font-weight:bold;">CURRENT LEVEL</p>
+        <h2 style="margin:5px 0; font-size:3rem; font-family:'Orbitron';">LV. 72</h2>
+        <div class="bar-bg"><div class="bar-fill"></div></div>
+        <p style="margin:0; font-size:0.8rem; color:#aaa;">다음 보상까지 280 XP 남음</p>
+    </div>
+    <h4 style="margin:25px 0 15px; color:var(--s);">UPCOMING REWARDS</h4>
+    <div class="card" style="display:flex; align-items:center; gap:15px; padding:12px;">
+        <div style="width:50px; height:50px; background:#222; border-radius:10px; border:1px solid var(--p);"></div>
+        <div>
+            <div style="font-weight:bold; font-size:0.9rem;">LV. 75 보상</div>
+            <div style="font-size:0.7rem; color:var(--p);">[신화] 싱귤래리티 이펙트</div>
+        </div>
+    </div>
+</div>
+
+<nav>
+    <div class="tab active" onclick="changeTab('home', this)">HOME</div>
+    <div class="tab" onclick="changeTab('shop', this)">GALLERY</div>
+    <div class="tab" onclick="changeTab('pass', this)">PASS</div>
+</nav>
+
+<script>
+    // 탭 전환 시스템
+    function changeTab(tabId, el) {
+        document.querySelectorAll('.content').forEach(c => c.classList.remove('active'));
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        el.classList.add('active');
+        window.scrollTo(0,0);
+    }
+
+    // 무기 도감 자동 생성 엔진 (샘플 12개)
+    const grid = document.getElementById('weaponGrid');
+    const grades = ['COMMON', 'RARE', 'EPIC', 'MYTHIC', 'DIVINE'];
+    
+    for(let i=1; i<=12; i++) {
+        const weaponId = Math.floor(Math.random() * 100000);
+        const grade = grades[Math.floor(Math.random() * grades.length)];
+        const box = document.createElement('div');
+        box.className = 'weapon-box';
+        box.innerHTML = `
+            <div class="weapon-img">#${weaponId}</div>
+            <div style="font-size:0.7rem; color:var(--p); font-weight:bold; margin-bottom:5px;">${grade}</div>
+            <div style="font-size:0.8rem; font-weight:bold; margin-bottom:10px;">Weapon Skin #${i}</div>
+            <button class="btn-buy" style="font-size:0.7rem; padding:8px;">해금하기</button>
+        `;
+        grid.appendChild(box);
+    }
+</script>
+</body>
+</html>
